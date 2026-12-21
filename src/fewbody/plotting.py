@@ -24,7 +24,7 @@ def plot_potentials_and_wavefunctions(r: np.ndarray, potentials: dict[float, np.
                                       wavefunctions: dict[float, np.ndarray],
                                       r_max: float = 30.0) -> plt.Figure:
     """Left axis: potentials V(r) (dashed); right axis: dimer wave functions u(r) (solid)."""
-    fig, ax_v = plt.subplots(figsize=(10, 5.5))
+    fig, ax_v = plt.subplots(figsize=(12, 7))
     ax_u = ax_v.twinx()
     mask = r <= r_max
     for lam, V in potentials.items():
@@ -40,7 +40,7 @@ def plot_potentials_and_wavefunctions(r: np.ndarray, potentials: dict[float, np.
     ax_v.set_title("Very different potentials, almost the same dimer")
     lines = ax_v.get_legend_handles_labels()[0] + ax_u.get_legend_handles_labels()[0]
     labels = ax_v.get_legend_handles_labels()[1] + ax_u.get_legend_handles_labels()[1]
-    ax_v.legend(lines, labels, loc="lower right", fontsize=11, ncol=2)
+    ax_v.legend(lines, labels, loc="upper center", bbox_to_anchor=(0.5, -0.16), ncol=4, fontsize=14)
     fig.tight_layout()
     return fig
 
@@ -74,7 +74,7 @@ def plot_table2(df: pd.DataFrame, critical_bands: tuple[tuple[float, float], ...
     Points are shifted slightly sideways per cutoff so the error bars do not overlap.
     Shaded bands mark the regions near the threshold crossings (zeta1 ~ 1 and ~ 2).
     """
-    fig, axes = plt.subplots(1, 2, figsize=(14, 5.5))
+    fig, axes = plt.subplots(1, 2, figsize=(15, 6))
     markers = {6: "o", 8: "s", 10: "^"}
     offsets = {6: -0.04, 8: 0.0, 10: 0.04}
     for ax, col, name in zip(axes, ("a22", "a31"), ("dimer-dimer $a_{22}$", "trimer-atom $a_{31}$")):
@@ -90,7 +90,8 @@ def plot_table2(df: pd.DataFrame, critical_bands: tuple[tuple[float, float], ...
         ax.set_xlabel("ζ₁ = B₃⁽¹⁾ / B₂  (dimensionless)")
         ax.set_ylabel(f"{name} (fm)")
         ax.set_title(f"Paper Table II: {name}")
-        ax.legend(loc="best", fontsize=12)
-    axes[1].set_ylim(-45, 15)
+        ax.legend(loc="best", fontsize=14)
+    lowest = (df["a31_fm"] - df["a31_err_fm"]).min()          # show every error bar in full
+    axes[1].set_ylim(lowest - 3, 15)
     fig.tight_layout()
     return fig

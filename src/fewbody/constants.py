@@ -15,6 +15,7 @@ HBAR2_OVER_M: float = HBARC**2 / M_N  # hbar^2 / m_N in MeV fm^2  (about 41.47)
 
 
 def _default_notes() -> dict[str, str]:
+    """Which PaperParams values are stated in the paper, and which are inferred or our choice."""
     return {
         "M_N, HBAR2_OVER_M": "INFERRED. The paper only states '1/(2m) ~ 40 fm^-1' (footnote 6); "
                              "we use the average nucleon mass and CODATA hbar*c.",

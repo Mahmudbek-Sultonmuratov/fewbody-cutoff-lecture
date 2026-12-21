@@ -38,6 +38,7 @@ def square_well_binding_energy(V0: float, R0: float) -> float:
         raise ValueError("Choose V0, R0 with exactly one bound state (pi/2 < K0 R0 < 3 pi/2).")
 
     def matching(B: float) -> float:
+        """Zero when the inside and outside wave functions join smoothly at R0."""
         K = np.sqrt((V0 - B) / HBAR2_OVER_M)
         kap = np.sqrt(B / HBAR2_OVER_M)
         return K * np.cos(K * R0) + kap * np.sin(K * R0)

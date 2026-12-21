@@ -86,6 +86,7 @@ def fit_c(lam: float, B2: float, grid: Grid) -> float:
     that there is exactly one bound state, as the paper requires.
     """
     def mismatch(c: float) -> float:
+        """Zero exactly when the ground-state energy equals -B2."""
         return ground_state_energy(c, lam, grid) + B2
 
     # Technique: root finding (brentq) — renormalization means 'tune c until B2 comes out right';
@@ -106,6 +107,7 @@ def solve_radial_ode(V: PotentialFn, E: float, r_max: float,
     Returns (r, u, u') at the points ``r_eval`` (or the solver's own points if None).
     """
     def rhs(r: float, y: np.ndarray) -> list[float]:
+        """First-order system: y = (u, u'), returns (u', u'')."""
         u, du = y
         return [du, (V(r) - E) * u / HBAR2_OVER_M]
 
