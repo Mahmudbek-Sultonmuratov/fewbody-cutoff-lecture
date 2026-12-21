@@ -1,0 +1,18 @@
+# Reference material (paper PDF, assignment, statement): kept locally, not published
+reference/
+
+# Private working brief for the AI assistant (kept locally)
+PROJECT_PLAN.md
+
+# Python / Jupyter clutter
+__pycache__/
+*.pyc
+.ipynb_checkpoints/
+.pytest_cache/
+
+# Virtual environment
+.venv/
+
+# OS / editor files
+.DS_Store
+.vscode/
