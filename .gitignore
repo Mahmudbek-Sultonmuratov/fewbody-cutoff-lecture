@@ -19,3 +19,7 @@ __pycache__/
 
 # Private files (printed notes etc.), never published
 private/
+
+# Working files for the AI assistant (kept locally)
+CLAUDE.md
+PROGRESS.md
