@@ -182,3 +182,21 @@ def cutoff_scan(lams: np.ndarray, B2: float, grid: Grid) -> pd.DataFrame:
         rows.append({"lambda_fm2": lam, "c_MeV": c, "c_over_lambda": c / lam,
                      "a2_fm": scattering_length(c, lam), "r_e_fm": r_e, "fwhm_fm": fwhm(lam)})
     return pd.DataFrame(rows)
+
+
+def count_bound_states(c: float, lam: float, grid: Grid, n_check: int = 3) -> int:
+    """Number of negative-energy states among the lowest ``n_check`` grid eigenstates."""
+    energies, _ = gaussian_bound_states(c, lam, grid, n_states=n_check)
+    return int(np.sum(energies < 0.0))
+
+
+def a2_numerical_uncertainty(lam: float, B2: float, grid: Grid) -> tuple[float, float]:
+    """Scattering length on ``grid`` and its numerical uncertainty (both in fm).
+
+    The uncertainty is the largest change of a2 (after re-fitting c) when the grid is
+    refined (N doubled) or the box enlarged by 50 % at the same spacing.
+    """
+    a2 = scattering_length(fit_c(lam, B2, grid), lam)
+    refined = (Grid(N=2 * grid.N, R=grid.R), Grid(N=int(1.5 * grid.N), R=1.5 * grid.R))
+    changes = [abs(scattering_length(fit_c(lam, B2, g), lam) - a2) for g in refined]
+    return a2, max(changes)

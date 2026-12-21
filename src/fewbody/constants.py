@@ -23,6 +23,7 @@ def _default_notes() -> dict[str, str]:
         "a2_paper_approx_fm": "STATED, but rounded: 'a2 ~ 10 fm' (Fig. 3, p. 7).",
         "dimer_size_paper_fm": "STATED: footnote 6, p. 3 (wave function drops to 1/2).",
         "rdim_over_rint_paper": "STATED: p. 3; the paper's exact definition of r_int is not given.",
+        "a22_over_a2_universal": "STATED: p. 9, quoted from Ref. [42], for 2 <~ zeta1 <~ 6.",
     }
 
 
@@ -33,11 +34,14 @@ class PaperParams:
     """Parameters taken from arXiv:2411.00386 (page / equation in the comments)."""
 
     B2_MeV: float = 0.5                              # dimer binding energy, eq. (A3)
+    B2_paper_fm_inv: float = 0.0025                  # the same B2 in fm^-1 as printed, eq. (A3)
     lambdas_paper: tuple[float, ...] = (6.0, 8.0, 10.0)  # cutoffs of Tables I-II, fm^-2
     lambda_window: tuple[float, float] = (4.0, 10.0)  # '4 fm^-2 <~ lambda <~ 10 fm^-2', p. 3
     a2_paper_approx_fm: float = 10.0                 # 'a2 ~ 10 fm', Fig. 3, p. 7
     dimer_size_paper_fm: float = 4.4                 # footnote 6, p. 3
     rdim_over_rint_paper: float = 50.0               # 'r_dim / r_int ~ 50', p. 3
+    a22_over_a2_universal: float = 0.6               # 'a22/a2 ~ 0.6', p. 9
+    zeta_universal_window: tuple[float, float] = (2.0, 6.0)  # '2 B2 <~ B3 <~ 6 B2', p. 9
     notes: dict[str, str] = field(default_factory=_default_notes, compare=False)
 
 
