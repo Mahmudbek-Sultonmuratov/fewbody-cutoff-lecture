@@ -49,7 +49,7 @@ src/fewbody/
 tests/                     pytest versions of the notebook's checks
 data/                      Table II (raw transcription + generated numeric CSV), see data/README.md
 tools/check_notebook.py    automated check of the assignment rules
-docs/                      speaker notes, Q&A preparation, code walkthrough
+docs/CODE_WALKTHROUGH.md   every function explained in plain language
 ```
 
 ## Source
@@ -70,9 +70,9 @@ arXiv:2411.00386 [nucl-th] (2024), https://arxiv.org/abs/2411.00386
 I chose the paper and the scope of the project, made the design decisions, checked the results against the
 paper and the analytic benchmarks, and I present and answer for the lecture. I used AI assistants as follows:
 
-- **Claude (claude.ai chat):** discussing the physics of the paper and planning the project.
+- **Claude (claude.ai chat):** discussing the physics of the paper.
 - **Claude Code:** help writing the code in `src/`, the tests in `tests/`, drafts of the notebooks
   (`lecture.ipynb`, `solutions.ipynb`), `tools/check_notebook.py`, the transcription of Table II
-  (checked by me against the paper), and drafts of the documents in `docs/` and this README.
+  (checked by me against the paper), and drafts of the documents in `docs/`, `REFLECTION.md` and this README.
 
 All code and text were reviewed by me, and every number in the lecture is computed by the code.
